@@ -1,0 +1,325 @@
+<%- include('../partials/header') %>
+
+<style>
+  .event-details-page {
+    padding-bottom: 30px;
+  }
+
+  .page-heading {
+    color: #29244a;
+    font-weight: 750;
+    letter-spacing: -0.5px;
+  }
+
+  .event-card {
+    border: 1px solid #eeeaf8;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 5px 22px rgba(55, 38, 100, 0.06);
+  }
+
+  .event-card-header {
+    padding: 24px;
+    color: white;
+    background: linear-gradient(120deg, #6651c9, #8872e8);
+  }
+
+  .event-card-header h3 {
+    font-weight: 750;
+    margin-bottom: 6px;
+  }
+
+  .event-card-body {
+    padding: 25px;
+  }
+
+  .detail-box {
+    height: 100%;
+    padding: 17px;
+    border: 1px solid #eeeaf8;
+    border-radius: 13px;
+    background: #faf9ff;
+  }
+
+  .detail-label {
+    color: #85809c;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    margin-bottom: 8px;
+  }
+
+  .detail-value {
+    color: #302b4b;
+    font-size: 15px;
+    font-weight: 650;
+    overflow-wrap: anywhere;
+  }
+
+  .description-box {
+    margin-top: 22px;
+    padding: 18px;
+    border-radius: 13px;
+    background: #faf9ff;
+    border: 1px solid #eeeaf8;
+  }
+
+  .section-heading {
+    color: #302b4b;
+    font-weight: 750;
+  }
+
+  .registration-card {
+    border: 1px solid #eeeaf8;
+    border-radius: 17px;
+    overflow: hidden;
+    box-shadow: 0 5px 22px rgba(55, 38, 100, 0.05);
+  }
+
+  .registration-table {
+    margin-bottom: 0;
+  }
+
+  .registration-table thead th {
+    padding: 15px 18px;
+    color: #77718f;
+    background: #f8f6ff;
+    border-bottom: 1px solid #eeeaf8;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+  }
+
+  .registration-table tbody td {
+    padding: 16px 18px;
+    color: #45405e;
+    vertical-align: middle;
+  }
+
+  .registration-table tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .registration-table tbody tr:hover {
+    background: #fbfaff;
+  }
+
+  .btn-purple {
+    color: white;
+    background: linear-gradient(120deg, #6651c9, #8872e8);
+    border: none;
+    border-radius: 9px;
+    padding: 9px 16px;
+    font-weight: 600;
+  }
+
+  .btn-purple:hover {
+    color: white;
+    background: #5842b5;
+  }
+
+  .btn-edit {
+    color: #6651c9;
+    background: #f1eeff;
+    border: 1px solid #e5dfff;
+    border-radius: 9px;
+    padding: 9px 16px;
+    font-weight: 600;
+  }
+
+  .btn-edit:hover {
+    color: #fff;
+    background: #6651c9;
+  }
+
+  .btn-view {
+    color: #6651c9;
+    background: #fff;
+    border: 1px solid #ded8f5;
+    border-radius: 8px;
+    font-weight: 600;
+  }
+
+  .btn-view:hover {
+    color: white;
+    background: #6651c9;
+  }
+
+  .back-link {
+    color: #7163b5;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .back-link:hover {
+    color: #4f3ca5;
+  }
+
+  .empty-state {
+    padding: 35px 15px !important;
+    color: #8b86a0 !important;
+  }
+
+  @media (max-width: 576px) {
+    .event-card-header,
+    .event-card-body {
+      padding: 18px;
+    }
+
+    .page-actions {
+      width: 100%;
+    }
+
+    .page-actions a {
+      flex: 1;
+      text-align: center;
+      font-size: 13px;
+    }
+  }
+</style>
+
+<div class="event-details-page">
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+    <div>
+      <div class="text-muted small mb-1">EVENT DETAILS</div>
+      <h2 class="page-heading mb-0"><%= event.title %></h2>
+    </div>
+
+    <div class="d-flex flex-wrap gap-2 page-actions">
+      <a class="btn btn-edit" href="/events/<%= event._id %>/edit">
+        <i class="bi bi-pencil-square me-1"></i> Edit Event
+      </a>
+
+      <a class="btn btn-purple" href="/registrations/new?event=<%= event._id %>">
+        <i class="bi bi-person-plus me-1"></i> Register Participant
+      </a>
+    </div>
+  </div>
+
+  <!-- Event Information -->
+  <div class="event-card mb-4">
+
+    <div class="event-card-header">
+      <div class="small opacity-75 mb-1">EVENT INFORMATION</div>
+      <h3><i class="bi bi-calendar-event me-2"></i><%= event.title %></h3>
+      <div class="small opacity-75">Complete information about this event</div>
+    </div>
+
+    <div class="event-card-body">
+      <div class="row g-3">
+
+        <div class="col-md-4">
+          <div class="detail-box">
+            <div class="detail-label">
+              <i class="bi bi-clock me-1"></i> Date &amp; Time
+            </div>
+            <div class="detail-value"><%= fmtDate(event.date) %></div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="detail-box">
+            <div class="detail-label">
+              <i class="bi bi-geo-alt me-1"></i> Venue
+            </div>
+            <div class="detail-value"><%= event.venue %></div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="detail-box">
+            <div class="detail-label">
+              <i class="bi bi-people me-1"></i> Slots Used
+            </div>
+            <div class="detail-value">
+              <%= active %> / <%= event.capacity %>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <% if (event.description) { %>
+        <div class="description-box">
+          <div class="detail-label">
+            <i class="bi bi-card-text me-1"></i> Event Description
+          </div>
+          <p class="mb-0 text-secondary"><%= event.description %></p>
+        </div>
+      <% } %>
+    </div>
+  </div>
+
+  <!-- Registrations -->
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+      <h5 class="section-heading mb-1">Registrations for this Event</h5>
+      <p class="text-muted small mb-0">List of participants registered for this event</p>
+    </div>
+
+    <span class="badge rounded-pill px-3 py-2"
+          style="background:#f1eeff;color:#6651c9;">
+      <%= registrations.length %> Participants
+    </span>
+  </div>
+
+  <div class="registration-card">
+    <div class="table-responsive">
+      <table class="table table-hover registration-table">
+        <thead>
+          <tr>
+            <th>Participant Name</th>
+            <th>Email Address</th>
+            <th>Status</th>
+            <th class="text-end">Action</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <% if (!registrations.length) { %>
+            <tr>
+              <td colspan="4" class="text-center empty-state">
+                <i class="bi bi-people fs-2 d-block mb-2"></i>
+                <strong>No registrations yet.</strong>
+                <div class="small mt-1">Participants will appear here after registering.</div>
+              </td>
+            </tr>
+          <% } %>
+
+          <% registrations.forEach(function (r) { %>
+            <tr>
+              <td>
+                <div class="fw-semibold"><%= r.fullName %></div>
+              </td>
+
+              <td><%= r.email %></td>
+
+              <td>
+                <span class="badge bg-<%= statusClass(r.status) %> rounded-pill px-3 py-2">
+                  <%= r.status %>
+                </span>
+              </td>
+
+              <td class="text-end">
+                <a class="btn btn-sm btn-view"
+                   href="/registrations/<%= r._id %>">
+                  <i class="bi bi-eye me-1"></i> View
+                </a>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Back Button -->
+  <a href="/events" class="back-link d-inline-block mt-3">
+    <i class="bi bi-arrow-left me-1"></i> Back to Events
+  </a>
+
+</div>
+
+<%- include('../partials/footer') %>

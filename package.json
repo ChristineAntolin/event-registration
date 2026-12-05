@@ -1,0 +1,21 @@
+{
+  "name": "event-registration-system",
+  "version": "1.0.0",
+  "description": "Event Registration System - Node.js, Express, MongoDB, Mongoose, EJS",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node --watch app.js",
+    "seed": "node seed.js"
+  },
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "connect-mongo": "^5.1.0",
+    "dotenv": "^16.4.5",
+    "ejs": "^3.1.10",
+    "express": "^5.1.0",
+    "express-session": "^1.18.1",
+    "mongoose": "^8.9.0"
+  }
+}

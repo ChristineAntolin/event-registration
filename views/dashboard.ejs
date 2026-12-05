@@ -1,0 +1,578 @@
+<%- include('partials/header') %>
+
+<style>
+  .dashboard {
+    color: #26345b;
+  }
+
+  .dashboard-header {
+    background: linear-gradient(110deg, #6046d8, #8550d5, #bd50b9);
+    color: white;
+    border-radius: 20px;
+    padding: 34px;
+    margin-bottom: 28px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 12px 30px rgba(104, 72, 190, .15);
+  }
+
+  .dashboard-header::before,
+  .dashboard-header::after {
+    content: "";
+    position: absolute;
+    border: 35px solid rgba(255,255,255,.07);
+    border-radius: 50%;
+  }
+
+  .dashboard-header::before {
+    width: 250px;
+    height: 250px;
+    right: 40px;
+    top: -130px;
+  }
+
+  .dashboard-header::after {
+    width: 180px;
+    height: 180px;
+    right: 210px;
+    bottom: -140px;
+  }
+
+  .welcome-tag {
+    display: inline-block;
+    background: rgba(255,255,255,.17);
+    padding: 8px 15px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+  }
+
+  .dashboard-header h2 {
+    font-size: 30px;
+    font-weight: 800;
+    margin-bottom: 8px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .dashboard-header p {
+    margin: 0;
+    font-size: 14px;
+    position: relative;
+    z-index: 1;
+    color: rgba(255,255,255,.9);
+  }
+
+  /* STATISTICS CARDS */
+  .stat-card {
+    background: white;
+    border: 1px solid #eeeaf8;
+    border-radius: 18px;
+    padding: 23px;
+    height: 100%;
+    transition: .25s ease;
+    box-shadow: 0 5px 18px rgba(40,35,90,.035);
+  }
+
+  .stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(40,35,90,.09);
+  }
+
+  .stat-icon {
+    width: 53px;
+    height: 53px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 23px;
+    margin-bottom: 20px;
+  }
+
+  .icon-blue {
+    background: #eeeaff;
+    color: #7052d6;
+  }
+
+  .icon-green {
+    background: #e5f8ef;
+    color: #20a36b;
+  }
+
+  .icon-purple {
+    background: #f4e9ff;
+    color: #a04bc5;
+  }
+
+  .icon-orange {
+    background: #fff0e5;
+    color: #ed8b45;
+  }
+
+  .stat-number {
+    font-size: 31px;
+    font-weight: 800;
+    color: #29335f;
+    line-height: 1.2;
+  }
+
+  .stat-label {
+    font-size: 13px;
+    color: #8990a8;
+    margin-top: 7px;
+  }
+
+  /* SECTION TITLE */
+  .section-title {
+    font-size: 17px;
+    font-weight: 800;
+    color: #30365f;
+    margin-bottom: 15px;
+  }
+
+  /* REGISTRATION OVERVIEW */
+  .status-card {
+    background: white;
+    border: 1px solid #eeeaf8;
+    border-radius: 17px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    height: 100%;
+    box-shadow: 0 5px 18px rgba(40,35,90,.035);
+    transition: .25s ease;
+  }
+
+  .status-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 22px rgba(40,35,90,.07);
+  }
+
+  .status-icon {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 21px;
+  }
+
+  .pending-icon {
+    background: #fff4dd;
+    color: #e9a326;
+  }
+
+  .confirmed-icon {
+    background: #e4f7ed;
+    color: #20a36b;
+  }
+
+  .cancelled-icon {
+    background: #f0eff4;
+    color: #9292a2;
+  }
+
+  .status-count {
+    font-size: 25px;
+    font-weight: 800;
+    color: #29335f;
+  }
+
+  .status-name {
+    font-size: 12px;
+    color: #8990a8;
+    margin-top: 2px;
+  }
+
+  /* CONTENT CARDS */
+  .section-card {
+    background: white;
+    border: 1px solid #eeeaf8;
+    border-radius: 19px;
+    overflow: hidden;
+    height: 100%;
+    box-shadow: 0 7px 22px rgba(40,35,90,.045);
+  }
+
+  .section-header {
+    padding: 20px 22px;
+    border-bottom: 1px solid #f0edf7;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .section-header h5 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 800;
+    color: #30365f;
+  }
+
+  .section-header h5 i {
+    color: #8754d9;
+    margin-right: 8px;
+  }
+
+  .view-label {
+    color: #8754d9;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .view-label:hover {
+    color: #5839b8;
+  }
+
+  .section-body {
+    padding: 8px 22px;
+  }
+
+  .dashboard-item {
+    padding: 19px 0;
+    border-bottom: 1px solid #f0edf7;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .dashboard-item:last-child {
+    border-bottom: none;
+  }
+
+  .item-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #354064;
+    text-decoration: none;
+  }
+
+  .item-title:hover {
+    color: #8754d9;
+  }
+
+  .item-subtitle {
+    color: #969bb0;
+    font-size: 12px;
+    margin-top: 7px;
+  }
+
+  .date-label {
+    background: #f3edff;
+    color: #8252d5;
+    font-size: 11px;
+    padding: 9px 12px;
+    border-radius: 9px;
+    white-space: nowrap;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 40px 10px;
+    color: #999eb0;
+    font-size: 13px;
+  }
+
+  .empty-state i {
+    display: block;
+    font-size: 30px;
+    margin-bottom: 12px;
+    color: #b5a1e9;
+  }
+
+  /* RESPONSIVE */
+  @media(max-width: 768px) {
+    .dashboard-header {
+      padding: 25px 20px;
+    }
+
+    .dashboard-header h2 {
+      font-size: 25px;
+    }
+
+    .stat-card {
+      padding: 17px;
+    }
+
+    .stat-number {
+      font-size: 26px;
+    }
+
+    .section-header,
+    .section-body {
+      padding-left: 16px;
+      padding-right: 16px;
+    }
+
+    .date-label {
+      font-size: 10px;
+      padding: 7px;
+    }
+  }
+
+  @media(max-width: 400px) {
+    .dashboard-item {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+  }
+</style>
+
+<div class="dashboard">
+
+  <!-- WELCOME HEADER -->
+  <div class="dashboard-header">
+
+    <div class="welcome-tag">
+      <i class="bi bi-stars me-1"></i>
+      EVENT MANAGEMENT SYSTEM
+    </div>
+
+    <h2>Welcome Back! 👋</h2>
+
+    <p>
+      Here's an overview of your events and registrations.
+      Manage everything in one place.
+    </p>
+
+  </div>
+
+  <!-- STATISTICS -->
+  <div class="row g-3 mb-4">
+
+    <div class="col-6 col-md-3">
+      <div class="stat-card">
+        <div class="stat-icon icon-blue">
+          <i class="bi bi-calendar-event"></i>
+        </div>
+        <div class="stat-number"><%= stats.totalEvents %></div>
+        <div class="stat-label">Total Events</div>
+      </div>
+    </div>
+
+    <div class="col-6 col-md-3">
+      <div class="stat-card">
+        <div class="stat-icon icon-green">
+          <i class="bi bi-calendar-check"></i>
+        </div>
+        <div class="stat-number"><%= stats.upcomingEvents %></div>
+        <div class="stat-label">Upcoming Events</div>
+      </div>
+    </div>
+
+    <div class="col-6 col-md-3">
+      <div class="stat-card">
+        <div class="stat-icon icon-purple">
+          <i class="bi bi-people-fill"></i>
+        </div>
+        <div class="stat-number"><%= stats.totalRegs %></div>
+        <div class="stat-label">Total Registrations</div>
+      </div>
+    </div>
+
+    <% if (currentUser.role === 'admin') { %>
+    <div class="col-6 col-md-3">
+      <div class="stat-card">
+        <div class="stat-icon icon-orange">
+          <i class="bi bi-person-badge"></i>
+        </div>
+        <div class="stat-number"><%= stats.totalUsers %></div>
+        <div class="stat-label">System Users</div>
+      </div>
+    </div>
+    <% } %>
+
+  </div>
+
+  <!-- REGISTRATION OVERVIEW -->
+  <div class="mb-4">
+
+    <h5 class="section-title">
+      <i class="bi bi-pie-chart-fill me-2" style="color:#8754d9;"></i>
+      Registration Overview
+    </h5>
+
+    <div class="row g-3">
+
+      <!-- PENDING -->
+      <div class="col-4">
+        <div class="status-card">
+
+          <div class="status-icon pending-icon">
+            <i class="bi bi-hourglass-split"></i>
+          </div>
+
+          <div>
+            <div class="status-count"><%= stats.pending %></div>
+            <div class="status-name">Pending</div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- CONFIRMED -->
+      <div class="col-4">
+        <div class="status-card">
+
+          <div class="status-icon confirmed-icon">
+            <i class="bi bi-check-circle-fill"></i>
+          </div>
+
+          <div>
+            <div class="status-count"><%= stats.confirmed %></div>
+            <div class="status-name">Confirmed</div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- CANCELLED -->
+      <div class="col-4">
+        <div class="status-card">
+
+          <div class="status-icon cancelled-icon">
+            <i class="bi bi-x-circle"></i>
+          </div>
+
+          <div>
+            <div class="status-count"><%= stats.cancelled %></div>
+            <div class="status-name">Cancelled</div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- UPCOMING EVENTS AND RECENT REGISTRATIONS -->
+  <div class="row g-3">
+
+    <!-- UPCOMING EVENTS -->
+    <div class="col-lg-6">
+      <div class="section-card">
+
+        <div class="section-header">
+
+          <h5>
+            <i class="bi bi-calendar3"></i>
+            Upcoming Events
+          </h5>
+
+          <a href="/events" class="view-label">
+            View All <i class="bi bi-arrow-right"></i>
+          </a>
+
+        </div>
+
+        <div class="section-body">
+
+          <% if (!upcoming.length) { %>
+
+            <div class="empty-state">
+              <i class="bi bi-calendar-x"></i>
+              No upcoming events available.
+            </div>
+
+          <% } %>
+
+          <% upcoming.forEach(function (e) { %>
+
+            <div class="dashboard-item">
+
+              <div>
+                <a href="/events/<%= e._id %>" class="item-title">
+                  <i class="bi bi-calendar-event me-1"></i>
+                  <%= e.title %>
+                </a>
+
+                <div class="item-subtitle">
+                  <i class="bi bi-calendar3 me-1"></i>
+                  Event Schedule
+                </div>
+              </div>
+
+              <span class="date-label">
+                <i class="bi bi-clock me-1"></i>
+                <%= fmtDate(e.date) %>
+              </span>
+
+            </div>
+
+          <% }) %>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- RECENT REGISTRATIONS -->
+    <div class="col-lg-6">
+      <div class="section-card">
+
+        <div class="section-header">
+
+          <h5>
+            <i class="bi bi-people-fill"></i>
+            Recent Registrations
+          </h5>
+
+          <a href="/registrations" class="view-label">
+            View All <i class="bi bi-arrow-right"></i>
+          </a>
+
+        </div>
+
+        <div class="section-body">
+
+          <% if (!recent.length) { %>
+
+            <div class="empty-state">
+              <i class="bi bi-person-plus"></i>
+              No registrations yet.
+            </div>
+
+          <% } %>
+
+          <% recent.forEach(function (r) { %>
+
+            <div class="dashboard-item">
+
+              <div>
+
+                <a href="/registrations/<%= r._id %>" class="item-title">
+                  <i class="bi bi-person-circle me-1"></i>
+                  <%= r.fullName %>
+                </a>
+
+                <div class="item-subtitle">
+                  <i class="bi bi-calendar-event me-1"></i>
+                  <%= r.event ? r.event.title : '(event deleted)' %>
+                </div>
+
+              </div>
+
+              <span class="badge rounded-pill bg-<%= statusClass(r.status) %> px-3 py-2">
+                <%= r.status %>
+              </span>
+
+            </div>
+
+          <% }) %>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<%- include('partials/footer') %>

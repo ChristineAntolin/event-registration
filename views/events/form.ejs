@@ -1,0 +1,343 @@
+<%- include('../partials/header') %>
+
+<style>
+  .event-form-page {
+    color: #30365f;
+    padding-bottom: 25px;
+  }
+
+  .form-heading {
+    max-width: 640px;
+    margin: 25px auto 22px;
+  }
+
+  .form-heading h2 {
+    font-size: 26px;
+    font-weight: 800;
+    color: #30365f;
+    margin-bottom: 6px;
+  }
+
+  .form-heading p {
+    font-size: 13px;
+    color: #9298ad;
+    margin: 0;
+  }
+
+  .form-heading i {
+    color: #8754d9;
+  }
+
+  .event-form-card {
+    background: white;
+    border: 1px solid #eeeaf8;
+    border-radius: 18px;
+    padding: 28px;
+    box-shadow: 0 7px 22px rgba(40,35,90,.045);
+  }
+
+  .form-section-title {
+    font-size: 15px;
+    font-weight: 800;
+    color: #40375e;
+    margin-bottom: 22px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #f0edf7;
+  }
+
+  .form-section-title i {
+    color: #8754d9;
+    margin-right: 8px;
+  }
+
+  .event-form-card .form-label {
+    color: #515775;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .required-star {
+    color: #e65b65;
+  }
+
+  .event-form-card .form-control {
+    min-height: 46px;
+    border: 1px solid #e9e6f2;
+    border-radius: 10px;
+    padding: 11px 13px;
+    font-size: 13px;
+    color: #454b6c;
+    box-shadow: none;
+    transition: .2s;
+  }
+
+  .event-form-card .form-control:focus {
+    border-color: #9675e5;
+    box-shadow: 0 0 0 3px rgba(135,84,217,.10);
+  }
+
+  .event-form-card .form-control::placeholder {
+    color: #b0aec0;
+  }
+
+  .event-form-card textarea.form-control {
+    min-height: 115px;
+    resize: vertical;
+  }
+
+  .event-form-card .input-group-text {
+    background: #f7f4ff;
+    border: 1px solid #e9e6f2;
+    border-right: none;
+    border-radius: 10px 0 0 10px;
+    color: #8754d9;
+    min-width: 43px;
+    justify-content: center;
+  }
+
+  .event-form-card .input-group .form-control {
+    border-radius: 0 10px 10px 0;
+  }
+
+  .btn-save {
+    background: linear-gradient(110deg, #6248d5, #a353cb);
+    color: white;
+    border: none;
+    border-radius: 9px;
+    padding: 11px 22px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: .25s;
+    box-shadow: 0 5px 13px rgba(110,75,205,.18);
+  }
+
+  .btn-save:hover {
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(110,75,205,.27);
+  }
+
+  .btn-cancel {
+    background: white;
+    color: #777d95;
+    border: 1px solid #e5e3ed;
+    border-radius: 9px;
+    padding: 11px 22px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: .2s;
+  }
+
+  .btn-cancel:hover {
+    background: #f5f3fa;
+    color: #574d78;
+  }
+
+  .form-actions {
+    border-top: 1px solid #f0edf7;
+    padding-top: 20px;
+    margin-top: 8px;
+  }
+
+  .form-note {
+    color: #999bb0;
+    font-size: 11px;
+    margin-top: 17px;
+  }
+
+  @media(max-width: 576px) {
+    .form-heading {
+      margin: 25px 15px 22px;
+    }
+
+    .event-form-card {
+      padding: 19px;
+    }
+
+    .form-heading h2 {
+      font-size: 23px;
+    }
+
+    .form-actions {
+      flex-direction: column;
+    }
+
+    .form-actions .btn {
+      width: 100%;
+    }
+  }
+</style>
+
+<div class="event-form-page">
+  <div class="form-heading">
+
+    <h2>
+      <i class="bi bi-calendar-plus me-2"></i>
+      <%= heading %>
+    </h2>
+
+    <p>
+      Fill in the details below to organize your event.
+    </p>
+
+  </div>
+
+  <div class="row justify-content-center">
+    <div class="col-lg-8 col-xl-7">
+
+      <!-- FORM CARD -->
+      <div class="event-form-card">
+
+        <div class="form-section-title">
+          <i class="bi bi-info-circle-fill"></i>
+          Event Information
+        </div>
+
+        <%- include('../partials/errors') %>
+
+        <form action="<%= action %>" method="POST" novalidate>
+
+          <!-- EVENT TITLE -->
+          <div class="mb-4">
+
+            <label class="form-label">
+              Event Title <span class="required-star">*</span>
+            </label>
+
+            <div class="input-group">
+              <span class="input-group-text">
+                <i class="bi bi-calendar-event"></i>
+              </span>
+
+              <input
+                class="form-control"
+                name="title"
+                value="<%= event.title || '' %>"
+                placeholder="Enter event title"
+                required>
+            </div>
+
+          </div>
+
+          <!-- DATE AND CAPACITY -->
+          <div class="row">
+
+            <div class="col-md-7 mb-4">
+
+              <label class="form-label">
+                Date &amp; Time <span class="required-star">*</span>
+              </label>
+
+              <div class="input-group">
+                <span class="input-group-text">
+                  <i class="bi bi-clock"></i>
+                </span>
+
+                <input
+                  class="form-control"
+                  type="datetime-local"
+                  name="date"
+                  value="<%= toInputValue(event.date) %>"
+                  required>
+              </div>
+
+            </div>
+
+            <div class="col-md-5 mb-4">
+
+              <label class="form-label">
+                Capacity <span class="required-star">*</span>
+              </label>
+
+              <div class="input-group">
+                <span class="input-group-text">
+                  <i class="bi bi-people"></i>
+                </span>
+
+                <input
+                  class="form-control"
+                  type="number"
+                  min="1"
+                  name="capacity"
+                  value="<%= event.capacity || '' %>"
+                  placeholder="Number of slots"
+                  required>
+              </div>
+
+            </div>
+
+          </div>
+
+          <!-- VENUE -->
+          <div class="mb-4">
+
+            <label class="form-label">
+              Venue <span class="required-star">*</span>
+            </label>
+
+            <div class="input-group">
+              <span class="input-group-text">
+                <i class="bi bi-geo-alt-fill"></i>
+              </span>
+
+              <input
+                class="form-control"
+                name="venue"
+                value="<%= event.venue || '' %>"
+                placeholder="Enter event location"
+                required>
+            </div>
+
+          </div>
+
+          <!-- DESCRIPTION -->
+          <div class="mb-4">
+
+            <label class="form-label">
+              Description
+            </label>
+
+            <div class="input-group">
+              <span class="input-group-text align-items-start pt-3">
+                <i class="bi bi-card-text"></i>
+              </span>
+
+              <textarea
+                class="form-control"
+                name="description"
+                rows="4"
+                placeholder="Write something about your event..."><%= event.description || '' %></textarea>
+            </div>
+
+          </div>
+
+          <!-- BUTTONS -->
+          <div class="form-actions d-flex gap-2">
+
+            <button class="btn btn-save" type="submit">
+              <i class="bi bi-check-circle me-1"></i>
+              Save Event
+            </button>
+
+            <a class="btn btn-cancel" href="/events">
+              <i class="bi bi-x-circle me-1"></i>
+              Cancel
+            </a>
+
+          </div>
+
+          <div class="form-note">
+            <i class="bi bi-info-circle me-1"></i>
+            Fields marked with * are required.
+          </div>
+
+        </form>
+
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<%- include('../partials/footer') %>

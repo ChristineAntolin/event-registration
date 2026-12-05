@@ -1,0 +1,729 @@
+<%- include('../partials/header') %>
+
+<style>
+  .users-page {
+    color: #30365f;
+  }
+
+  .users-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+  }
+
+  .users-header h2 {
+    color: #30365f;
+    font-size: 27px;
+    font-weight: 800;
+    margin-bottom: 5px;
+  }
+
+  .users-header p {
+    color: #9298ad;
+    font-size: 13px;
+    margin: 0;
+  }
+
+  .admin-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #f2edff;
+    color: #8054d0;
+    border-radius: 20px;
+    padding: 7px 12px;
+    font-size: 11px;
+    font-weight: 800;
+    vertical-align: middle;
+  }
+
+  .user-card {
+    background: #fff;
+    border: 1px solid #eeeaf8;
+    border-radius: 17px;
+    box-shadow: 0 5px 20px rgba(48, 54, 95, .045);
+    overflow: hidden;
+    height: 100%;
+  }
+
+  .user-card-header {
+    padding: 19px 21px;
+    border-bottom: 1px solid #f0edf7;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+  }
+
+  .user-card-header h5 {
+    color: #30365f;
+    font-size: 15px;
+    font-weight: 800;
+    margin: 0;
+  }
+
+  .header-icon {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f2edff;
+    color: #8054d0;
+    border-radius: 10px;
+    font-size: 17px;
+    flex-shrink: 0;
+  }
+
+  .user-card-body {
+    padding: 21px;
+  }
+
+  .users-page .form-label {
+    color: #555d7c;
+    font-size: 12px;
+    font-weight: 750;
+    margin-bottom: 7px;
+  }
+
+  .users-page .form-control,
+  .users-page .form-select {
+    min-height: 43px;
+    border: 1px solid #e9e6f2;
+    border-radius: 9px;
+    color: #454c6d;
+    font-size: 13px;
+    box-shadow: none;
+  }
+
+  .users-page .form-control:focus,
+  .users-page .form-select:focus {
+    border-color: #9675e5;
+    box-shadow: 0 0 0 3px rgba(150, 117, 229, .12);
+  }
+
+  .users-page .input-group-text {
+    border-color: #e9e6f2;
+    border-radius: 9px 0 0 9px;
+    color: #9675d5;
+  }
+
+  .users-page .input-group .form-control,
+  .users-page .input-group .form-select {
+    border-radius: 0 9px 9px 0;
+  }
+
+  .btn-create-user {
+    background: linear-gradient(110deg, #6248d5, #a353cb);
+    color: #fff;
+    border: 0;
+    border-radius: 9px;
+    min-height: 44px;
+    font-size: 13px;
+    font-weight: 750;
+    box-shadow: 0 4px 10px rgba(98, 72, 213, .17);
+    transition: .2s;
+  }
+
+  .btn-create-user:hover {
+    color: #fff;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 14px rgba(98, 72, 213, .23);
+  }
+
+  .users-count {
+    background: #f2edff;
+    color: #8054d0;
+    border-radius: 20px;
+    padding: 5px 10px;
+    font-size: 11px;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+
+  .users-page .table {
+    margin-bottom: 0;
+  }
+
+  .users-page .table thead th {
+    background: #faf9fd;
+    color: #9295aa;
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    padding: 14px 17px;
+    border-bottom: 1px solid #f0edf7;
+    white-space: nowrap;
+  }
+
+  .users-page .table tbody td {
+    padding: 16px 17px;
+    color: #646b86;
+    font-size: 12px;
+    vertical-align: middle;
+    border-color: #f2f0f7;
+  }
+
+  .users-page .table tbody tr:hover {
+    background: #faf9ff;
+  }
+
+  .user-name {
+    color: #343b68;
+    font-size: 13px;
+    font-weight: 750;
+  }
+
+  .user-avatar {
+    width: 35px;
+    height: 35px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #f2edff;
+    color: #8054d0;
+    border-radius: 10px;
+    font-size: 15px;
+    margin-right: 9px;
+    flex-shrink: 0;
+  }
+
+  .username-text {
+    color: #777e98;
+    font-weight: 600;
+  }
+
+  .you-badge {
+    background: #f2edff;
+    color: #8054d0;
+    border-radius: 20px;
+    padding: 4px 8px;
+    font-size: 10px;
+    font-weight: 800;
+    margin-left: 5px;
+  }
+
+  .role-badge {
+    display: inline-block;
+    background: #f2edff;
+    color: #8054d0;
+    border-radius: 20px;
+    padding: 6px 10px;
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: capitalize;
+  }
+
+  .role-form {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .role-form .form-select {
+    width: 100px;
+    min-height: 33px;
+    padding-top: 4px;
+    padding-bottom: 4px;
+    font-size: 11px;
+  }
+
+  .btn-save-role {
+    background: #f0edff;
+    color: #7651d2;
+    border: 1px solid #e5ddfb;
+    border-radius: 7px;
+    padding: 6px 10px;
+    font-size: 10px;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+
+  .btn-save-role:hover {
+    background: #7651d2;
+    color: #fff;
+  }
+
+  .btn-delete-user {
+    background: #fff1f1;
+    color: #d95362;
+    border: 1px solid #f8dddd;
+    border-radius: 7px;
+    padding: 7px 10px;
+    font-size: 11px;
+    font-weight: 750;
+    white-space: nowrap;
+    transition: .2s;
+  }
+
+  .btn-delete-user:hover {
+    background: #d95362;
+    color: #fff;
+  }
+
+  .users-empty {
+    text-align: center;
+    padding: 35px 15px !important;
+    color: #9298ad !important;
+  }
+
+  .users-empty i {
+    display: block;
+    font-size: 27px;
+    color: #b7a5e9;
+    margin-bottom: 9px;
+  }
+
+  /* DELETE CONFIRMATION MODAL */
+  .delete-modal {
+    border: none;
+    border-radius: 18px;
+    box-shadow: 0 15px 45px rgba(48, 35, 100, .18);
+    overflow: hidden;
+  }
+
+  .delete-icon {
+    width: 75px;
+    height: 75px;
+    margin: auto;
+    border-radius: 50%;
+    background: #fff0f0;
+    color: #df5555;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+  }
+
+  .delete-modal h4 {
+    color: #30365f;
+  }
+
+  .delete-modal p {
+    font-size: 14px;
+  }
+
+  .delete-user-name {
+    color: #df5555;
+    font-weight: 700;
+  }
+
+  .cancel-delete-btn {
+    background: #f0eff5;
+    color: #555;
+    border: none;
+    border-radius: 8px;
+    padding: 9px 20px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .cancel-delete-btn:hover {
+    background: #e2e0eb;
+    color: #333;
+  }
+
+  .confirm-delete-btn {
+    background: #df5555;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 9px 20px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .confirm-delete-btn:hover {
+    background: #c83e3e;
+    color: white;
+  }
+
+  @media (max-width: 767px) {
+    .users-header {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .users-header h2 {
+      font-size: 23px;
+    }
+
+    .user-card-body {
+      padding: 17px;
+    }
+  }
+</style>
+
+<div class="users-page">
+  <div class="users-header">
+    <div>
+      <h2>
+        <i class="bi bi-people-fill me-2"></i>User Accounts
+        <span class="admin-badge">
+          <i class="bi bi-shield-lock-fill"></i>
+          Admin only
+        </span>
+      </h2>
+      <p>Manage system users, account roles, and access permissions.</p>
+    </div>
+  </div>
+
+  <div class="row g-4">
+
+    <!-- ADD USER FORM -->
+    <div class="col-lg-4">
+      <div class="user-card">
+
+        <div class="user-card-header">
+          <div class="header-icon">
+            <i class="bi bi-person-plus-fill"></i>
+          </div>
+
+          <div>
+            <h5>Add New User</h5>
+            <small class="text-muted" style="font-size:11px;">
+              Create a system account
+            </small>
+          </div>
+        </div>
+
+        <div class="user-card-body">
+
+          <%- include('../partials/errors') %>
+
+          <form action="/users" method="POST">
+
+            <div class="mb-3">
+              <label class="form-label">Full Name</label>
+
+              <div class="input-group">
+                <span class="input-group-text">
+                  <i class="bi bi-person"></i>
+                </span>
+
+                <input
+                  type="text"
+                  class="form-control"
+                  name="name"
+                  value="<%= values.name || '' %>"
+                  placeholder="Enter full name"
+                  required>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Username</label>
+
+              <div class="input-group">
+                <span class="input-group-text">
+                  <i class="bi bi-person-badge"></i>
+                </span>
+
+                <input
+                  type="text"
+                  class="form-control"
+                  name="username"
+                  value="<%= values.username || '' %>"
+                  placeholder="Enter username"
+                  required>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">
+                Password
+                <small class="text-muted fw-normal">(minimum 8 characters)</small>
+              </label>
+
+              <div class="input-group">
+                <span class="input-group-text">
+                  <i class="bi bi-lock"></i>
+                </span>
+
+                <input
+                  type="password"
+                  class="form-control"
+                  name="password"
+                  placeholder="Enter password"
+                  required
+                  autocomplete="new-password">
+              </div>
+            </div>
+
+            <div class="mb-4">
+              <label class="form-label">User Role</label>
+
+              <div class="input-group">
+                <span class="input-group-text">
+                  <i class="bi bi-shield-check"></i>
+                </span>
+
+                <select class="form-select" name="role">
+                  <% roles.forEach(function (r) { %>
+                    <option
+                      value="<%= r %>"
+                      <%= values.role === r ? 'selected' : '' %>>
+                      <%= r %>
+                    </option>
+                  <% }) %>
+                </select>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-create-user w-100">
+              <i class="bi bi-plus-lg me-2"></i>
+              Create User Account
+            </button>
+
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- REGISTERED USERS TABLE -->
+    <div class="col-lg-8">
+      <div class="user-card">
+
+        <div class="user-card-header justify-content-between">
+
+          <div class="d-flex align-items-center gap-2">
+            <div class="header-icon">
+              <i class="bi bi-people"></i>
+            </div>
+
+            <div>
+              <h5>Registered Users</h5>
+              <small class="text-muted" style="font-size:11px;">
+                Manage existing accounts
+              </small>
+            </div>
+          </div>
+
+          <span class="users-count">
+            <i class="bi bi-person-check-fill me-1"></i>
+            <%= users.length %> Users
+          </span>
+
+        </div>
+
+        <div class="table-responsive">
+          <table class="table">
+
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Username</th>
+                <th>Role</th>
+                <th class="text-end">Actions</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              <% if (!users.length) { %>
+                <tr>
+                  <td colspan="4" class="users-empty">
+                    <i class="bi bi-people"></i>
+                    <strong>No user accounts found.</strong>
+                  </td>
+                </tr>
+              <% } %>
+
+              <% users.forEach(function (u) { %>
+                <% var isMe = u._id.toString() === currentUser.id; %>
+
+                <tr>
+
+                  <!-- NAME -->
+                  <td>
+                    <div class="d-flex align-items-center">
+
+                      <span class="user-avatar">
+                        <i class="bi bi-person-fill"></i>
+                      </span>
+
+                      <div>
+                        <div class="user-name">
+                          <%= u.name %>
+
+                          <% if (isMe) { %>
+                            <span class="you-badge">YOU</span>
+                          <% } %>
+                        </div>
+                      </div>
+
+                    </div>
+                  </td>
+
+                  <!-- USERNAME -->
+                  <td>
+                    <span class="username-text">
+                      <i class="bi bi-at me-1"></i>
+                      <%= u.username %>
+                    </span>
+                  </td>
+
+                  <!-- ROLE -->
+                  <td>
+                    <% if (isMe) { %>
+
+                      <span class="role-badge">
+                        <i class="bi bi-shield-fill-check me-1"></i>
+                        <%= u.role %>
+                      </span>
+
+                    <% } else { %>
+
+                      <form
+                        action="/users/<%= u._id %>/role"
+                        method="POST"
+                        class="role-form">
+
+                        <select name="role" class="form-select form-select-sm">
+                          <% roles.forEach(function (r) { %>
+                            <option
+                              value="<%= r %>"
+                              <%= u.role === r ? 'selected' : '' %>>
+                              <%= r %>
+                            </option>
+                          <% }) %>
+                        </select>
+
+                        <button type="submit" class="btn btn-save-role">
+                          <i class="bi bi-check-lg me-1"></i>
+                          Save
+                        </button>
+
+                      </form>
+
+                    <% } %>
+                  </td>
+
+                  <!-- ACTIONS -->
+                  <td class="text-end">
+
+                    <% if (!isMe) { %>
+
+                      <!-- OPEN DELETE MODAL -->
+                      <button
+                        type="button"
+                        class="btn btn-delete-user"
+                        data-bs-toggle="modal"
+                        data-bs-target="#deleteUserModal"
+                        data-delete-url="/users/<%= u._id %>/delete"
+                        data-username="<%= u.username %>">
+
+                        <i class="bi bi-trash3 me-1"></i>
+                        Delete
+                      </button>
+
+                    <% } else { %>
+
+                      <span class="text-muted" style="font-size:11px;">
+                        <i class="bi bi-lock-fill me-1"></i>
+                        Protected
+                      </span>
+
+                    <% } %>
+
+                  </td>
+
+                </tr>
+
+              <% }) %>
+
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- DELETE USER CONFIRMATION MODAL -->
+<div
+  class="modal fade"
+  id="deleteUserModal"
+  tabindex="-1"
+  aria-labelledby="deleteUserModalLabel"
+  aria-hidden="true">
+
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content delete-modal">
+
+      <div class="modal-body text-center p-4">
+
+        <!-- DELETE ICON -->
+        <div class="delete-icon mb-3">
+          <i class="bi bi-trash"></i>
+        </div>
+
+        <!-- TITLE -->
+        <h6 class="fw-bold mb-2" id="deleteUserModalLabel">
+          Are you sure you want to delete this user account?
+        </h6>
+
+        <!-- USERNAME -->
+        <p class="delete-user-name mb-3" id="deleteUserName"></p>
+
+        <!-- BUTTONS -->
+        <div class="d-flex justify-content-center gap-2">
+
+          <!-- CANCEL -->
+          <button
+            type="button"
+            class="btn cancel-delete-btn"
+            data-bs-dismiss="modal">
+            Cancel
+          </button>
+
+          <!-- CONFIRM DELETE -->
+          <form
+            id="deleteUserForm"
+            action=""
+            method="POST"
+            class="mb-0">
+
+            <button type="submit" class="btn confirm-delete-btn">
+              <i class="bi bi-trash me-1"></i>
+              Yes, Delete
+            </button>
+
+          </form>
+
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DELETE MODAL -->
+<script>
+  const deleteUserModal =
+    document.getElementById('deleteUserModal');
+
+  deleteUserModal.addEventListener('show.bs.modal', function (event) {
+
+    const button = event.relatedTarget;
+
+    const deleteUrl = button.getAttribute('data-delete-url');
+    const username = button.getAttribute('data-username');
+
+    const deleteForm =
+      document.getElementById('deleteUserForm');
+
+    const deleteUserName =
+      document.getElementById('deleteUserName');
+
+    deleteForm.action = deleteUrl;
+    deleteUserName.textContent = username;
+
+  });
+</script>
+
+<%- include('../partials/footer') %>

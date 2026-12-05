@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Registration | Login</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f0eff7;
+        }
+
+        .login-wrapper {
+            width: 100%;
+            max-width: 1050px;
+            height: min(560px, calc(100vh - 40px));
+            display: flex;
+            overflow: hidden;
+            background: white;
+            border-radius: 18px;
+            box-shadow: 0 20px 60px rgba(45, 35, 90, 0.18);
+        }
+
+        .welcome-panel {
+            width: 56%;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            padding: 55px 60px;
+            color: white;
+
+            background: linear-gradient(
+                135deg,
+                #5546e8 0%,
+                #8b4edc 55%,
+                #db58b5 100%
+            );
+        }
+
+        .welcome-panel::before {
+            content: "";
+            position: absolute;
+            width: 330px;
+            height: 330px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.09);
+            top: -140px;
+            right: -90px;
+        }
+
+        .welcome-panel::after {
+            content: "";
+            position: absolute;
+            width: 270px;
+            height: 270px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.08);
+            bottom: -120px;
+            left: -80px;
+        }
+
+        .welcome-content {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+        }
+
+        .brand {
+            font-size: 16px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin-bottom: 65px;
+        }
+
+        .brand span {
+            color: #ffd48a;
+        }
+
+        .welcome-line {
+            width: 65px;
+            height: 5px;
+            background: #ffd48a;
+            border-radius: 10px;
+            margin-bottom: 28px;
+        }
+
+        .welcome-content h1 {
+            font-size: clamp(34px, 4vw, 46px);
+            line-height: 1.2;
+            font-weight: 800;
+            margin-bottom: 22px;
+        }
+
+        .welcome-content h1 span {
+            color: #ffd48a;
+        }
+
+        .welcome-content p {
+            font-size: 15px;
+            line-height: 1.9;
+            color: rgba(255,255,255,0.9);
+            max-width: 410px;
+        }
+
+        .shape {
+            position: absolute;
+            border-radius: 50px;
+            transform: rotate(-40deg);
+            opacity: .45;
+        }
+
+        .shape-one {
+            width: 180px;
+            height: 35px;
+            background: #ffbd87;
+            bottom: 75px;
+            left: 45px;
+        }
+
+        .shape-two {
+            width: 130px;
+            height: 30px;
+            background: #ff8eaa;
+            bottom: 35px;
+            left: 180px;
+        }
+
+        .shape-three {
+            width: 100px;
+            height: 25px;
+            background: #ffd48a;
+            bottom: 110px;
+            right: 45px;
+        }
+
+        .form-panel {
+            width: 44%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 35px 45px;
+            background: #ffffff;
+        }
+
+        .form-content {
+            width: 100%;
+            max-width: 360px;
+        }
+
+        .login-heading {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .login-icon {
+            width: 65px;
+            height: 65px;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 18px;
+            background: #f0edff;
+            color: #7054dc;
+            font-size: 30px;
+        }
+
+        .login-heading h2 {
+            font-size: 29px;
+            font-weight: 800;
+            color: #39345b;
+            margin-bottom: 8px;
+        }
+
+        .login-heading p {
+            color: #9995ad;
+            font-size: 13px;
+        }
+
+        .form-label {
+            font-size: 14px;
+            font-weight: 700;
+            color: #55516f;
+            margin-bottom: 9px;
+        }
+
+        .input-group-custom {
+            position: relative;
+            margin-bottom: 22px;
+        }
+
+        .input-icon {
+            position: absolute;
+            top: 50%;
+            left: 17px;
+            transform: translateY(-50%);
+            color: #9186ca;
+            font-size: 17px;
+            z-index: 2;
+        }
+
+        .form-control {
+            height: 53px;
+            border: 1px solid #e8e5f3;
+            background: #f8f7fc;
+            border-radius: 10px !important;
+            padding: 12px 15px 12px 48px;
+            font-size: 14px;
+            color: #39345b;
+            transition: .3s;
+        }
+
+        .form-control:focus {
+            background: #ffffff;
+            border-color: #8064e8;
+            box-shadow: 0 0 0 3px rgba(128,100,232,.12);
+        }
+
+        .form-control::placeholder {
+            color: #b3afc2;
+        }
+
+        .btn-login {
+            width: 100%;
+            height: 53px;
+            border: none;
+            border-radius: 30px;
+            background: linear-gradient(100deg, #7554e8, #c04fba);
+            color: white;
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-top: 8px;
+            transition: .3s;
+        }
+
+        .btn-login:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(128,84,220,.3);
+            color: white;
+        }
+
+        .login-footer {
+            text-align: center;
+            margin-top: 28px;
+            font-size: 12px;
+            color: #aaa6ba;
+        }
+
+        @media (max-width: 800px) {
+            .welcome-panel {
+                padding: 35px;
+            }
+
+            .brand {
+                margin-bottom: 45px;
+                font-size: 13px;
+            }
+
+            .welcome-content h1 {
+                font-size: 34px;
+            }
+
+            .form-panel {
+                padding: 30px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 12px;
+            }
+
+            .login-wrapper {
+                height: calc(100vh - 24px);
+                flex-direction: column;
+                border-radius: 15px;
+            }
+
+            .welcome-panel {
+                width: 100%;
+                height: 38%;
+                min-height: 0;
+                flex-shrink: 0;
+                padding: 18px 25px;
+            }
+
+            .brand {
+                font-size: 12px;
+                margin-bottom: 15px;
+            }
+
+            .welcome-line {
+                width: 40px;
+                height: 3px;
+                margin-bottom: 10px;
+            }
+
+            .welcome-content h1 {
+                font-size: clamp(19px, 5vw, 25px);
+                margin-bottom: 8px;
+            }
+
+            .welcome-content p {
+                font-size: 11px;
+                line-height: 1.4;
+            }
+
+            .form-panel {
+                width: 100%;
+                height: 62%;
+                flex: 1;
+                min-height: 0;
+                padding: 12px 25px;
+            }
+
+            .login-heading {
+                margin-bottom: 14px;
+            }
+
+            .login-icon {
+                width: 40px;
+                height: 40px;
+                font-size: 20px;
+                margin-bottom: 7px;
+                border-radius: 12px;
+            }
+
+            .login-heading h2 {
+                font-size: 21px;
+                margin-bottom: 5px;
+            }
+
+            .login-heading p {
+                font-size: 11px;
+            }
+
+            .form-label {
+                font-size: 12px;
+                margin-bottom: 5px;
+            }
+
+            .input-group-custom {
+                margin-bottom: 12px;
+            }
+
+            .form-control {
+                height: 42px;
+                font-size: 12px;
+            }
+
+            .btn-login {
+                height: 43px;
+                font-size: 13px;
+                margin-top: 3px;
+            }
+
+            .login-footer {
+                margin-top: 12px;
+                font-size: 10px;
+            }
+
+            .shape-one {
+                width: 80px;
+                height: 15px;
+                bottom: 15px;
+            }
+
+            .shape-two {
+                width: 65px;
+                height: 13px;
+                bottom: 8px;
+                left: 130px;
+            }
+
+            .shape-three {
+                width: 55px;
+                height: 12px;
+                bottom: 28px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <main class="login-wrapper">
+        <section class="welcome-panel">
+            <div class="welcome-content">
+                <div class="brand">
+                    EVENT<span>.</span> REGISTRATION
+                </div>
+
+                <div class="welcome-line"></div>
+                <h1>
+                    Welcome to<br>
+                    Event <span>Registration!</span>
+                </h1>
+                <p>
+                    Be part of something special. Manage your event
+                    registrations and discover exciting events
+                    with our Event Registration System.
+                </p>
+            </div>
+
+            <div class="shape shape-one"></div>
+            <div class="shape shape-two"></div>
+            <div class="shape shape-three"></div>
+
+        </section>
+
+        <section class="form-panel">
+            <div class="form-content">
+                <div class="login-heading">
+                    <div class="login-icon">
+                        📅
+                    </div>
+
+                    <h2>USER LOGIN</h2>
+                    <p>Please enter your account details to continue.</p>
+
+                </div>
+
+
+                <form action="/login" method="POST">
+                    <div class="mb-3">
+                        <label class="form-label" for="username">
+                            Username
+                        </label>
+                        <div class="input-group-custom">
+                            <span class="input-icon">👤</span>
+                            <input
+                                type="text"
+                                class="form-control"
+                                id="username"
+                                name="username"
+                                placeholder="Enter your username"
+                                required
+                                autofocus
+                                autocomplete="username">
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label" for="password">
+                            Password
+                        </label>
+                        <div class="input-group-custom">
+                            <span class="input-icon">🔒</span>
+                            <input
+                                type="password"
+                                class="form-control"
+                                id="password"
+                                name="password"
+                                placeholder="Enter your password"
+                                required
+                                autocomplete="current-password">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-login">
+                        LOG IN &nbsp; →
+                    </button>
+                </form>
+
+                <div class="login-footer">
+                    © 2026 Event Registration System
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

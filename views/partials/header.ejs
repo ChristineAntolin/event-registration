@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= typeof title !== 'undefined' ? title + ' | ' : '' %>Event Registration</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="/css/style.css" rel="stylesheet">
+
+  <style>
+    body {
+      background: #f8f7fc;
+      color: #30365f;
+      font-family: Arial, sans-serif;
+    }
+
+    .main-navbar {
+      background: linear-gradient(105deg, #5945c9, #7955d6, #a35bc8);
+      padding: 10px 0;
+      box-shadow: 0 4px 18px rgba(80, 55, 145, .14);
+    }
+
+    .main-navbar .navbar-brand {
+      color: white !important;
+      font-size: 20px;
+      font-weight: 800;
+      margin-right: 25px;
+      letter-spacing: .2px;
+    }
+
+    .main-navbar .navbar-brand i {
+      font-size: 19px;
+    }
+
+    .main-navbar .nav-link {
+      color: rgba(255,255,255,.9) !important;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 9px 15px !important;
+      margin: 0 3px;
+      border-radius: 9px;
+      transition: all .25s ease;
+      white-space: nowrap;
+    }
+
+    .main-navbar .nav-link:hover:not(.active) {
+      background: rgba(255,255,255,.15);
+      color: white !important;
+    }
+
+    .main-navbar .nav-link.active {
+      background: white !important;
+      color: #7050c9 !important;
+      font-weight: 700;
+      box-shadow: 0 3px 10px rgba(0,0,0,.10);
+    }
+
+    .user-info {
+      color: white;
+      font-size: 13px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .user-info .role-label {
+      display: inline-block;
+      background: white;
+      color: #7050c9;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: .4px;
+      padding: 5px 8px;
+      border-radius: 5px;
+      margin-left: 5px;
+      vertical-align: middle;
+    }
+
+    .user-section {
+      display: flex;
+      align-items: center;
+    }
+
+    .user-section > div {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logout-btn {
+      border: 1px solid rgba(255,255,255,.8);
+      color: white;
+      border-radius: 8px;
+      padding: 6px 13px;
+      font-size: 13px;
+      transition: .25s;
+      white-space: nowrap;
+    }
+
+    .logout-btn:hover {
+      background: white;
+      color: #7050c9;
+    }
+
+    .main-navbar .navbar-toggler {
+      border: 1px solid rgba(255,255,255,.5);
+      padding: 6px 10px;
+    }
+
+    .main-navbar .navbar-toggler:focus {
+      box-shadow: none;
+    }
+
+    .main-navbar .navbar-toggler-icon {
+      filter: brightness(0) invert(1);
+    }
+
+    main.container {
+      min-height: calc(100vh - 80px);
+    }
+
+    .alert {
+      border-radius: 10px;
+      font-size: 13px;
+    }
+
+    .logout-modal {
+      border: none;
+      border-radius: 18px;
+      box-shadow: 0 15px 45px rgba(48, 35, 100, .18);
+      overflow: hidden;
+    }
+
+    .logout-icon {
+      width: 75px;
+      height: 75px;
+      margin: auto;
+      border-radius: 50%;
+      background: #f1edff;
+      color: #7050c9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+    }
+
+    .logout-modal h4 {
+      color: #30365f;
+    }
+
+    .logout-modal p {
+      font-size: 14px;
+    }
+
+    .cancel-btn {
+      background: #f0eff5;
+      color: #555;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 20px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .cancel-btn:hover {
+      background: #e2e0eb;
+      color: #333;
+    }
+
+    .confirm-logout-btn {
+      background: linear-gradient(105deg, #5945c9, #a35bc8);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 20px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .confirm-logout-btn:hover {
+      background: #5945c9;
+      color: white;
+    }
+
+    @media(max-width: 991px) {
+      .main-navbar .nav-link {
+        margin: 4px 0;
+      }
+
+      .main-navbar .navbar-nav {
+        padding-top: 12px;
+      }
+
+      .user-section {
+        padding-top: 12px;
+        padding-bottom: 5px;
+      }
+
+      .user-section > div {
+        justify-content: space-between;
+        flex-wrap: wrap;
+      }
+    }
+
+    @media(max-width: 480px) {
+      .main-navbar .navbar-brand {
+        font-size: 18px;
+      }
+
+      .user-info {
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<% if (currentUser) { %>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg main-navbar">
+    <div class="container">
+
+      <!-- BRAND -->
+      <a class="navbar-brand" href="/">
+        <i class="bi bi-calendar-event me-1"></i>
+        EventReg
+      </a>
+
+      <!-- MOBILE TOGGLER -->
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#nav"
+        aria-controls="nav"
+        aria-expanded="false"
+        aria-label="Toggle navigation">
+
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- NAVIGATION -->
+      <div class="collapse navbar-collapse" id="nav">
+
+        <ul class="navbar-nav me-auto">
+
+          <!-- DASHBOARD -->
+          <li class="nav-item">
+            <a
+              class="nav-link <%= currentPath === '/' ? 'active' : '' %>"
+              href="/">
+
+              <i class="bi bi-grid-1x2-fill me-1"></i>
+              Dashboard
+            </a>
+          </li>
+
+          <!-- EVENTS -->
+          <li class="nav-item">
+            <a
+              class="nav-link <%= currentPath.startsWith('/events') ? 'active' : '' %>"
+              href="/events">
+
+              <i class="bi bi-calendar3 me-1"></i>
+              Events
+            </a>
+          </li>
+
+          <!-- REGISTRATIONS -->
+          <li class="nav-item">
+            <a
+              class="nav-link <%= currentPath.startsWith('/registrations') ? 'active' : '' %>"
+              href="/registrations">
+
+              <i class="bi bi-people-fill me-1"></i>
+              Registrations
+            </a>
+          </li>
+
+          <!-- USERS: ADMIN ONLY -->
+          <% if (currentUser.role === 'admin') { %>
+            <li class="nav-item">
+              <a
+                class="nav-link <%= currentPath.startsWith('/users') ? 'active' : '' %>"
+                href="/users">
+
+                <i class="bi bi-person-badge-fill me-1"></i>
+                Users
+              </a>
+            </li>
+          <% } %>
+
+        </ul>
+
+        <!-- USER INFORMATION AND LOGOUT -->
+        <div class="user-section">
+
+          <div>
+
+            <span class="user-info">
+              <i class="bi bi-person-circle me-1"></i>
+              <%= currentUser.name %>
+
+              <span class="role-label">
+                <%= currentUser.role.toUpperCase() %> ROLE
+              </span>
+            </span>
+
+            <!-- OPEN LOGOUT MODAL -->
+            <button
+              type="button"
+              class="btn logout-btn"
+              data-bs-toggle="modal"
+              data-bs-target="#logoutModal">
+
+              <i class="bi bi-box-arrow-right me-1"></i>
+              Logout
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </nav>
+
+  <!-- LOGOUT CONFIRMATION MODAL -->
+  <div
+    class="modal fade"
+    id="logoutModal"
+    tabindex="-1"
+    aria-labelledby="logoutModalLabel"
+    aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content logout-modal">
+
+        <div class="modal-body text-center p-4">
+
+          <!-- ICON -->
+          <div class="logout-icon mb-3">
+            <i class="bi bi-box-arrow-right"></i>
+          </div>
+
+          <!-- TITLE -->
+          <h4 class="fw-bold mb-2" id="logoutModalLabel">
+            Confirm Logout
+          </h4>
+
+          <!-- MESSAGE -->
+          <p class="text-muted mb-4">
+            Are you sure you want to logout from your account?
+          </p>
+
+          <!-- BUTTONS -->
+          <div class="d-flex justify-content-center gap-2">
+
+            <!-- CANCEL -->
+            <button
+              type="button"
+              class="btn cancel-btn"
+              data-bs-dismiss="modal">
+
+              Cancel
+            </button>
+
+            <!-- CONFIRM LOGOUT -->
+            <form action="/logout" method="POST" class="mb-0">
+
+              <button type="submit" class="btn confirm-logout-btn">
+                <i class="bi bi-box-arrow-right me-1"></i>
+                Yes, Logout
+              </button>
+
+            </form>
+
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+<% } %>
+
+<!-- MAIN CONTENT -->
+<main class="container py-4">
+
+  <!-- FLASH MESSAGES -->
+  <% if (flash) { %>
+
+    <div
+      class="alert alert-<%= flash.type %> alert-dismissible fade show"
+      role="alert">
+
+      <%= flash.text %>
+
+      <button
+        type="button"
+        class="btn-close"
+        data-bs-dismiss="alert"
+        aria-label="Close">
+      </button>
+
+    </div>
+
+  <% } %>

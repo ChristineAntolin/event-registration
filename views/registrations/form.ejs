@@ -1,0 +1,343 @@
+<%- include('../partials/header') %>
+
+<style>
+  .registration-form-page {
+    max-width: 850px;
+    margin: 0 auto;
+    padding-bottom: 35px;
+  }
+
+  .registration-header {
+    max-width: 640px;
+    margin: 25px auto 22px;
+  }
+
+  .registration-header h2 {
+    color: #302b4b;
+    font-size: 27px;
+    font-weight: 800;
+    margin-bottom: 5px;
+  }
+
+  .registration-header h2 i {
+    color: #8954c8;
+  }
+
+  .registration-header p {
+    color: #858596;
+    font-size: 13px;
+    margin-bottom: 0;
+  }
+
+  .registration-form-card {
+    max-width: 640px;
+    margin: 0 auto;
+    background: #fff;
+    border: 1px solid #eceaf2;
+    border-radius: 18px;
+    padding: 28px;
+    box-shadow: 0 5px 20px rgba(48, 43, 75, 0.05);
+  }
+
+  .form-section-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #302b4b;
+    font-size: 16px;
+    font-weight: 800;
+    padding-bottom: 17px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid #eeeef2;
+  }
+
+  .form-section-title i {
+    color: #8954c8;
+    font-size: 16px;
+  }
+
+  .form-label {
+    color: #45445a;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  .required {
+    color: #dc3545;
+  }
+
+  .form-control,
+  .form-select {
+    min-height: 46px;
+    border: 1px solid #e5e3eb;
+    border-radius: 9px;
+    font-size: 13px;
+    color: #45445a;
+    box-shadow: none !important;
+  }
+
+  .form-control:focus,
+  .form-select:focus {
+    border-color: #9b70d1;
+  }
+
+  .input-group-text {
+    min-width: 43px;
+    justify-content: center;
+    background: #f7f3fc;
+    color: #8954c8;
+    border: 1px solid #e5e3eb;
+    border-radius: 9px 0 0 9px;
+  }
+
+  .input-group .form-control,
+  .input-group .form-select {
+    border-radius: 0 9px 9px 0;
+  }
+
+  .form-text {
+    color: #9291a0;
+    font-size: 11px;
+    margin-top: 7px;
+  }
+
+  .encrypted-note {
+    color: #9291a0;
+    font-size: 11px;
+    font-weight: 400;
+  }
+
+  .form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    border-top: 1px solid #eeeef2;
+    padding-top: 22px;
+    margin-top: 25px;
+  }
+
+  .btn-save {
+    background: linear-gradient(135deg, #6746c3, #a653c6);
+    color: #fff;
+    border: none;
+    border-radius: 9px;
+    padding: 10px 21px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .btn-save:hover {
+    color: #fff;
+    opacity: 0.92;
+  }
+
+  .btn-cancel {
+    background: #fff;
+    color: #686579;
+    border: 1px solid #dedce6;
+    border-radius: 9px;
+    padding: 10px 21px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .btn-cancel:hover {
+    background: #f7f6fa;
+    color: #302b4b;
+  }
+
+  .form-note {
+    color: #9291a0;
+    font-size: 11px;
+    margin-top: 15px;
+    margin-bottom: 0;
+  }
+
+  @media (max-width: 576px) {
+    .registration-header {
+      padding: 0 15px;
+    }
+
+    .registration-header h2 {
+      font-size: 23px;
+    }
+
+    .registration-form-card {
+      margin: 0 12px;
+      padding: 20px;
+    }
+
+    .form-actions {
+      flex-direction: column-reverse;
+    }
+
+    .form-actions .btn {
+      width: 100%;
+    }
+  }
+</style>
+
+<div class="registration-form-page">
+  <div class="registration-header">
+    <h2>
+      <i class="bi bi-person-plus-fill me-2"></i>
+      <%= heading %>
+    </h2>
+    <p>Fill in the details below to register a participant for an event.</p>
+  </div>
+
+  <%- include('../partials/errors') %>
+
+  <!-- REGISTRATION FORM -->
+  <div class="registration-form-card">
+
+    <div class="form-section-title">
+      <i class="bi bi-person-vcard-fill"></i>
+      Participant Information
+    </div>
+
+    <form action="<%= action %>" method="POST" novalidate>
+
+      <!-- EVENT -->
+      <div class="mb-4">
+        <label class="form-label">
+          Event <span class="required">*</span>
+        </label>
+
+        <div class="input-group">
+          <span class="input-group-text">
+            <i class="bi bi-calendar-event"></i>
+          </span>
+
+          <select class="form-select" name="event" required>
+            <option value="">-- Select event --</option>
+
+            <% events.forEach(e => { %>
+              <option
+                value="<%= e._id %>"
+                <%= String(registration.event?._id || registration.event || '') === e._id.toString() ? 'selected' : '' %>
+              >
+                <%= e.title %> - <%= fmtDate(e.date) %>
+              </option>
+            <% }) %>
+          </select>
+        </div>
+
+        <div class="form-text">
+          Select the event where the participant wants to register.
+        </div>
+      </div>
+
+      <!-- FULL NAME -->
+      <div class="mb-4">
+        <label class="form-label">
+          Full Name <span class="required">*</span>
+        </label>
+
+        <div class="input-group">
+          <span class="input-group-text">
+            <i class="bi bi-person"></i>
+          </span>
+
+          <input
+            type="text"
+            class="form-control"
+            name="fullName"
+            placeholder="Enter participant's full name"
+            value="<%= registration.fullName || '' %>"
+            required
+          >
+        </div>
+      </div>
+
+      <!-- EMAIL -->
+      <div class="mb-4">
+        <label class="form-label">
+          Email Address <span class="required">*</span>
+        </label>
+
+        <div class="input-group">
+          <span class="input-group-text">
+            <i class="bi bi-envelope"></i>
+          </span>
+
+          <input
+            type="email"
+            class="form-control"
+            name="email"
+            placeholder="example@email.com"
+            value="<%= registration.email || '' %>"
+            required
+          >
+        </div>
+      </div>
+
+      <!-- PHONE -->
+      <div class="mb-4">
+        <label class="form-label">
+          Phone <span class="required">*</span>
+          <span class="encrypted-note">(Stored encrypted)</span>
+        </label>
+
+        <div class="input-group">
+          <span class="input-group-text">
+            <i class="bi bi-telephone"></i>
+          </span>
+
+          <input
+            type="text"
+            class="form-control"
+            name="phone"
+            placeholder="Enter phone number"
+            value="<%= registration.phone || '' %>"
+            required
+          >
+        </div>
+      </div>
+
+      <!-- STATUS -->
+      <div class="mb-3">
+        <label class="form-label">Registration Status</label>
+
+        <div class="input-group">
+          <span class="input-group-text">
+            <i class="bi bi-check-circle"></i>
+          </span>
+
+          <select class="form-select" name="status">
+            <% statuses.forEach(s => { %>
+              <option
+                value="<%= s %>"
+                <%= (registration.status || 'Registered') === s ? 'selected' : '' %>
+              >
+                <%= s %>
+              </option>
+            <% }) %>
+          </select>
+        </div>
+      </div>
+
+      <!-- ACTION BUTTONS -->
+      <div class="form-actions">
+        <a href="/registrations" class="btn btn-cancel">
+          <i class="bi bi-x-circle me-1"></i>
+          Cancel
+        </a>
+
+        <button type="submit" class="btn btn-save">
+          <i class="bi bi-check-circle me-1"></i>
+          Save Registration
+        </button>
+      </div>
+
+      <p class="form-note">
+        <i class="bi bi-info-circle me-1"></i>
+        Fields marked with <span class="required">*</span> are required.
+      </p>
+
+    </form>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>
