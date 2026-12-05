@@ -5,7 +5,7 @@ Built for the Node.js Final Activity (Express • MongoDB • Mongoose • EJS �
 
 | | |
 |---|---|
-| **Deployed URL** | `https://YOUR-APP-NAME.onrender.com` _(replace after deployment)_ |
+| **Deployed URL** | `https://event-registration-9f0k.onrender.com` |
 | **GitHub repository** | `https://github.com/ChristineAntolin/event-registration.git` |
 | **Developer(s)** | Christine Antolin & Micaella Shane Almoite |
 
